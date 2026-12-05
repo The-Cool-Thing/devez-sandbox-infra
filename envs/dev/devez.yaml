@@ -1,0 +1,19 @@
+version: 1
+
+app: sandbox
+env: dev
+aws:
+  account_id: "913039436764"
+  region: ap-south-1
+
+api:
+  throttle: { rate: 100, burst: 200 }
+  waf:
+    ip_rate_limit: 1000
+    common_rules: true
+    bot_control: false
+
+functions:
+  hello:
+    image: hello
+    route: GET /hello
