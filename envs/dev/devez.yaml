@@ -12,6 +12,7 @@ api:
     ip_rate_limit: 1000
     common_rules: true
     bot_control: false
+    enabled: false
 
 functions:
   hello:

@@ -46,7 +46,7 @@ module "lambda" {
 
 # Public API: all routes, throttling and WAF.
 module "api" {
-  source = "git::https://github.com/The-Cool-Thing/devez-modules.git//modules/api?ref=v0.3.0"
+  source = "git::https://github.com/The-Cool-Thing/devez-modules.git//modules/api?ref=v0.6.0"
 
   app = local.cfg.app
   env = local.cfg.env
