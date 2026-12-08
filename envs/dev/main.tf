@@ -64,3 +64,12 @@ module "api" {
   throttle = try(local.cfg.api.throttle, null)
   waf      = try(local.cfg.api.waf, null)
 }
+
+# Lets the app repo deploy code from GitHub Actions. No stored AWS keys.
+module "ci" {
+  source = "git::https://github.com/The-Cool-Thing/devez-modules.git//modules/ci-role?ref=v0.4.0"
+
+  app               = local.cfg.app
+  env               = local.cfg.env
+  github_repository = "The-Cool-Thing/devez-sandbox-app"
+}

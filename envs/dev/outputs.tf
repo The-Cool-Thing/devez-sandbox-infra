@@ -12,3 +12,8 @@ output "api_url" {
   description = "Base URL of the API."
   value       = module.api.api_url
 }
+
+output "ci_role_arn" {
+  description = "Set as AWS_DEPLOY_ROLE_ARN in the app repo's GitHub settings."
+  value       = module.ci.role_arn
+}
