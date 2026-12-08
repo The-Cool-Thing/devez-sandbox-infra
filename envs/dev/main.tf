@@ -67,9 +67,11 @@ module "api" {
 
 # Lets the app repo deploy code from GitHub Actions. No stored AWS keys.
 module "ci" {
-  source = "git::https://github.com/The-Cool-Thing/devez-modules.git//modules/ci-role?ref=v0.4.0"
+  source = "git::https://github.com/The-Cool-Thing/devez-modules.git//modules/ci-role?ref=v0.5.0"
 
-  app               = local.cfg.app
-  env               = local.cfg.env
-  github_repository = "The-Cool-Thing/devez-sandbox-app"
+  app                  = local.cfg.app
+  env                  = local.cfg.env
+  github_repository    = "The-Cool-Thing/devez-sandbox-app"
+  github_owner_id      = 189529513
+  github_repository_id = 1488852547
 }
