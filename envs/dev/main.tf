@@ -29,3 +29,17 @@ module "ecr" {
   # dev only: lets you tear down repos that still hold images.
   force_delete = local.cfg.env == "dev"
 }
+
+# One lambda per function in devez.yaml.
+module "lambda" {
+  source   = "git::https://github.com/The-Cool-Thing/devez-modules.git//modules/lambda-function?ref=v0.2.0"
+  for_each = local.cfg.functions
+
+  app                 = local.cfg.app
+  env                 = local.cfg.env
+  name                = each.key
+  ecr_repository_name = module.ecr[each.key].repository_name
+  memory              = try(each.value.memory, 256)
+  timeout             = try(each.value.timeout, 10)
+  env_vars            = try(each.value.env_vars, {})
+}
