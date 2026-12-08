@@ -43,3 +43,24 @@ module "lambda" {
   timeout             = try(each.value.timeout, 10)
   env_vars            = try(each.value.env_vars, {})
 }
+
+# Public API: all routes, throttling and WAF.
+module "api" {
+  source = "git::https://github.com/The-Cool-Thing/devez-modules.git//modules/api?ref=v0.3.0"
+
+  app = local.cfg.app
+  env = local.cfg.env
+
+  routes = {
+    for fn, f in local.cfg.functions : fn => {
+      route            = f.route
+      function_name    = module.lambda[fn].function_name
+      alias_name       = module.lambda[fn].alias_name
+      alias_invoke_arn = module.lambda[fn].alias_invoke_arn
+      throttle         = try(f.throttle, null)
+    }
+  }
+
+  throttle = try(local.cfg.api.throttle, null)
+  waf      = try(local.cfg.api.waf, null)
+}

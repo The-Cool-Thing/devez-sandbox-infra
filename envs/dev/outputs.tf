@@ -7,3 +7,8 @@ output "lambda_function_names" {
   description = "Function name to Lambda name."
   value       = { for fn, m in module.lambda : fn => m.function_name }
 }
+
+output "api_url" {
+  description = "Base URL of the API."
+  value       = module.api.api_url
+}
