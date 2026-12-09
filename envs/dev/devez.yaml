@@ -18,3 +18,6 @@ functions:
   hello:
     image: hello
     route: GET /hello
+  tickets:
+    image: tickets
+    route: GET /tickets

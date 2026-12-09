@@ -32,13 +32,13 @@ module "ecr" {
 
 # One lambda per function in devez.yaml.
 module "lambda" {
-  source   = "git::https://github.com/The-Cool-Thing/devez-modules.git//modules/lambda-function?ref=v0.2.0"
+  source   = "git::https://github.com/The-Cool-Thing/devez-modules.git//modules/lambda-function?ref=v0.8.0"
   for_each = local.cfg.functions
 
   app                 = local.cfg.app
   env                 = local.cfg.env
   name                = each.key
-  ecr_repository_name = module.ecr[each.key].repository_name
+  initial_image_uri   = module.placeholder.image_uri # new Lambdas start from the placeholder; CI ships the real code
   memory              = try(each.value.memory, 256)
   timeout             = try(each.value.timeout, 10)
   env_vars            = try(each.value.env_vars, {})
