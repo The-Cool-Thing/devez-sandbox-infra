@@ -19,7 +19,7 @@ provider "aws" {
 
 # One ECR repo per function in devez.yaml.
 module "ecr" {
-  source   = "git::https://github.com/The-Cool-Thing/devez-modules.git//modules/ecr-repo?ref=v0.1.0"
+  source   = "git::https://github.com/The-Cool-Thing/devez-modules.git//modules/ecr-repo?ref=v0.9.0"
   for_each = local.cfg.functions
 
   app  = local.cfg.app
@@ -79,5 +79,5 @@ module "ci" {
 
 # Image every new Lambda starts with, until CI deploys the real code. One per AWS account.
 module "placeholder" {
-  source = "git::https://github.com/The-Cool-Thing/devez-modules.git//modules/placeholder?ref=v0.7.0"
+  source = "git::https://github.com/The-Cool-Thing/devez-modules.git//modules/placeholder?ref=v0.9.0"
 }
