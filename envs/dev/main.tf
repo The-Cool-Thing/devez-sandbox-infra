@@ -75,3 +75,9 @@ module "ci" {
   github_owner_id      = 189529513
   github_repository_id = 1488852547
 }
+
+
+# Image every new Lambda starts with, until CI deploys the real code. One per AWS account.
+module "placeholder" {
+  source = "git::https://github.com/The-Cool-Thing/devez-modules.git//modules/placeholder?ref=v0.7.0"
+}
